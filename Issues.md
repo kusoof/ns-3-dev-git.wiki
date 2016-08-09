@@ -1,6 +1,6 @@
 Issues that need implementing:
 
-1. Need to add a check for MP_CAPABLE options, and a fallback to normal TCP when they are missing. This shouldn't be too difficult to add, either and MpTcpMetaSocket's subflow can have a flag which indicates whether it operates as a normal TCP socket, or even better, the MpTcpMetaSocket itself owns a fallback TcpSocketBase object which it uses if the MPTCP connection negotiation fails. I believe this is a cleaner way of doing things than promoting a normal TCP socket to an MPTCP meta socket, because any call from the App layer still go through the meta socket. Note: there will be an extra function call due to this indirection.
+1. Need to add a check for MP_CAPABLE options, and a fallback to normal TCP when they are missing. This shouldn't be too difficult to add, either and MpTcpMetaSocket's subflow can have a flag which indicates whether it operates as a normal TCP socket, or even better, the MpTcpMetaSocket itself owns a fallback TcpSocketBase object which it uses if the MPTCP connection negotiation fails. I believe this is a cleaner way of doing things than promoting a normal TCP socket to an MPTCP meta socket, because any call from the App layer will still go through the meta socket. Note: there will be an extra function call due to this indirection.
 
 2. The Socket.h functions like GetIpTtl () etc. need to be made virtual, and overriden in the MpTcpMetaSocket, so it can communicate these settings to all the subflows it creates.
 
@@ -8,4 +8,8 @@ Issues that need implementing:
 
 4. Initial data sequence numbers derived from the connection keys are not implemented at the moment.
 
-5. Lots of cleanup of dead code which is never called.
+5. Currently, there are no timeouts in the MpTcpMetaSocket for retransmitting data sequences on a different subflow. We should add this.
+
+6. Lots of cleanup of dead code which is never called.
+
+7. Need to write tests for connection termination to make sure all states work correctly.
