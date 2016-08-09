@@ -10,6 +10,6 @@ Issues that need implementing:
 
 5. Currently, there are no timeouts in the MpTcpMetaSocket for retransmitting data sequences on a different subflow. We should add this.
 
-6. Lots of cleanup of dead code which is never called.
+6. Lots of cleanup of dead code which is never called. Also lots of virtual functions in MpTcpSubflow which can be removed since they only call the superclass functions without modification.
 
 7. Need to write tests for connection termination to make sure all states work correctly.
