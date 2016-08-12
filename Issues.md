@@ -13,4 +13,9 @@ Issues that need implementing:
 6. Lots of cleanup of dead code which is never called. Also lots of virtual functions in MpTcpSubflow which can be removed since they only call the superclass functions without modification.
 
 7. TcpL4Protocol's m_sockets now contains the MptcpMetaSockets and MptcpSubflows. What is the correct behaviour here? Should probably only contain meta sockets and not subflows...
-9. Need to write tests for connection termination to make sure all states work correctly.
+
+8. Code that deals with the 32-bit variants of the DSN and Data ACK, i.e. to do the offsets correctly.
+
+9. ADD_ADDR not supported yet.
+
+10. Need to write tests for connection termination to make sure all states work correctly.
