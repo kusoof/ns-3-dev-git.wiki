@@ -18,4 +18,6 @@ Issues that need implementing:
 
 9. ADD_ADDR not supported yet.
 
-10. Need to write tests for connection termination to make sure all states work correctly.
+10. The MptcpMetaSocket states can really just be TcpSocketStates, but we don't have an actual meaning of SYN_SENT and SYN_RCVD at the connection level.
+
+11. Need to write tests for connection termination to make sure all states work correctly.
