@@ -20,4 +20,6 @@ Issues that need implementing:
 
 10. The MptcpMetaSocket states can really just be TcpSocketStates, but we don't have an actual meaning of SYN_SENT and SYN_RCVD at the connection level.
 
+11. Fix/implement Fast Close.
+
 11. Need to write tests for connection termination to make sure all states work correctly.
