@@ -8,4 +8,6 @@ Major changes that break away from Matt's implementation:
 6. Receive buffer management is incorrect. The original code only notified the connection level (meta socket) receive buffer when we had contiguous sequences with no gaps. That's not how the connection level receive buffer should work. The subflow should **always** notify the meta socket of received packets, regardless of whether there are gaps in the sequence numbers. The reason for this is that the receive window field of the subflow TCP header should reflect the connection level receive buffer size (i.e. how much memory a receiver has). Also if a subflow is prematurely terminated, the packets its received are lost before moving them to the meta socket. The subflow level receive buffer are used for congestion control and sending acks correctly, whereas the connection level receive buffer is used for flow control. 
 7. Some refactoring of the Scheduler code. No longer generates an MpTcpMapping, but rather just gives us the subflow to schedule on.
 
+8. Check if a subflow can in fact send the data in the scheduler using a new function call CanSendPending, to make sure we can send pending data given the silly window syndrome.
+
 [Known Issues](https://github.com/kusoof/ns-3-dev-git/wiki/Issues)
