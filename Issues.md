@@ -22,4 +22,6 @@ Issues that need implementing:
 
 11. Fix/implement Fast Close.
 
-11. Need to write tests for connection termination to make sure all states work correctly.
+12. Infinite mappings?
+
+13. Need to write tests for connection termination to make sure all states work correctly.
