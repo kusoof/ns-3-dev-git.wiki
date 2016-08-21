@@ -24,4 +24,6 @@ Issues that need implementing:
 
 12. Infinite mappings?
 
-13. Need to write tests for connection termination to make sure all states work correctly.
+13. Binding to net devices, right now if Bind(Address addr) not explicitly called, doesn't bind to a device and doesn't work correctly (i.e. Bind () without any arguments is called) Need better way of doing this.
+
+14. Need to write tests for connection termination to make sure all states work correctly.
